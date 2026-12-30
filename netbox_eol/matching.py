@@ -12,6 +12,11 @@ RULES = [
     (r"CentOS (?:Linux )?(?:release )?(\d+)", "centos", "{0}"),
     (r"Red Hat Enterprise Linux (\d+)", "rhel", "{0}"),
     (r"Oracle Linux (\d+)", "oracle-linux", "{0}"),
+    # The older ones are listed by service pack, the last one is assumed
+    (r"Windows Server 2008 R2", "windows-server", "2008-r2-sp1"),
+    (r"Windows Server (2003|2008)\b", "windows-server", "{0}-sp2"),
+    (r"Windows Server 2012 R2", "windows-server", "2012-r2"),
+    (r"Windows Server (\d{4})\b", "windows-server", "{0}"),
 ]
 PRODUCTS = sorted({product for _, product, _ in RULES})
 

@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "netbox-eol"
-version = "0.2.0"
+version = "0.3.0"
 description = "Show in NetBox how long the operating systems of VMs and devices are supported"
 readme = "README.md"
 license = "Apache-2.0"
