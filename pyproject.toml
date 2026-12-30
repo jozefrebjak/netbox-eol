@@ -1,0 +1,15 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "netbox-eol"
+version = "0.1.0"
+description = "Show in NetBox how long the operating systems of VMs and devices are supported"
+requires-python = ">=3.12"
+
+[tool.setuptools.packages.find]
+include = ["netbox_eol*"]
+
+[tool.setuptools.package-data]
+netbox_eol = ["templates/**/*.html"]

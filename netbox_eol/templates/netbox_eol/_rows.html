@@ -1,0 +1,9 @@
+{% for row in rows %}
+  <tr>
+    <td><a href="{{ row.object.get_absolute_url }}">{{ row.object }}</a></td>
+    {% if full %}<td>{{ row.kind }}</td><td>{% if row.place %}<a href="{{ row.place.get_absolute_url }}">{{ row.place }}</a>{% else %}&mdash;{% endif %}</td>{% endif %}
+    <td>{% if row.platform %}<a href="{{ row.platform.get_absolute_url }}">{{ row.platform }}</a>{% if row.estimate %} <span class="badge text-bg-secondary" title="Type picked for the VM in the hypervisor. The system inside may be different.">not verified</span>{% endif %}{% else %}&mdash;{% endif %}</td>
+    <td class="text-nowrap">{% if row.until %}{{ row.until|date:"Y-m-d" }}{% elif row.status == "supported" %}no end announced{% else %}&mdash;{% endif %}</td>
+    <td class="text-nowrap"><span class="badge text-bg-{{ row.color }}">{{ row.label }}</span>{% if full and row.days is not None %} <small class="text-secondary">{% if row.days < 0 %}{{ row.overdue }} days ago{% else %}{{ row.days }} days{% endif %}</small>{% endif %}</td>
+  </tr>
+{% endfor %}

@@ -1,0 +1,6 @@
+<div class="d-flex flex-wrap gap-3 mb-2">
+  {% for c in counts %}<a class="text-decoration-none" href="{% url 'plugins:netbox_eol:support' %}?status={{ c.status }}"><span class="badge text-bg-{{ c.color }}">{{ c.label }}</span> <strong>{{ c.count }}</strong></a>{% endfor %}
+</div>
+{% if rows %}
+<table class="table table-sm table-hover"><tbody>{% include 'netbox_eol/_rows.html' with full=False %}</tbody></table>
+{% else %}<p class="text-secondary">No running system is out of support.</p>{% endif %}
