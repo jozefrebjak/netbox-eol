@@ -1,0 +1,34 @@
+name: Bug report
+description: Something doesn't work as described
+labels: [bug]
+body:
+  - type: markdown
+    attributes:
+      value: Please replace the names and addresses of your systems with invented ones.
+  - type: input
+    id: plugin
+    attributes:
+      label: Plugin version
+      placeholder: 0.2.0
+    validations:
+      required: true
+  - type: input
+    id: netbox
+    attributes:
+      label: NetBox version
+      placeholder: v4.7.8, netbox-docker 5.1.2
+    validations:
+      required: true
+  - type: textarea
+    id: what
+    attributes:
+      label: What happens
+      description: What you did, what you expected and what happened instead.
+    validations:
+      required: true
+  - type: textarea
+    id: log
+    attributes:
+      label: Log
+      description: From NetBox, the worker, or the job "OS support dates" in Operations → Jobs.
+      render: text

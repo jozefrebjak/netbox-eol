@@ -1,0 +1,24 @@
+name: System not recognized
+description: A platform stays Unknown or gets a wrong date
+labels: [enhancement]
+body:
+  - type: input
+    id: platform
+    attributes:
+      label: Platform name in NetBox
+      description: Exactly as it is there.
+      placeholder: Alpine Linux v3.22
+    validations:
+      required: true
+  - type: input
+    id: product
+    attributes:
+      label: Page on endoflife.date
+      placeholder: https://endoflife.date/alpine-linux
+    validations:
+      required: true
+  - type: input
+    id: source
+    attributes:
+      label: Where the name comes from
+      placeholder: VMware Tools, QEMU guest agent, entered by hand
