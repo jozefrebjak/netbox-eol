@@ -37,7 +37,7 @@ NetBox plugin that shows how long the operating systems of your VMs and devices 
 
 | Plugin | NetBox | Python |
 | --- | --- | --- |
-| 0.2.x | 4.7 | 3.12 or newer |
+| 0.2, 0.3 | 4.7 | 3.12 or newer |
 
 - VMs and devices with a **platform** set, see [how platforms are matched](#how-platforms-are-matched)
 - A running NetBox worker (`netbox-rq`, or `netbox-worker` in Docker)
@@ -61,7 +61,7 @@ For [netbox-docker](https://github.com/netbox-community/netbox-docker). The plug
        build:
          dockerfile_inline: |
            FROM docker.io/netboxcommunity/netbox:v4.7.8-5.1.2
-           RUN /usr/local/bin/uv pip install https://github.com/jozefrebjak/netbox-eol/archive/refs/tags/v0.2.0.tar.gz
+           RUN /usr/local/bin/uv pip install https://github.com/jozefrebjak/netbox-eol/archive/refs/tags/v0.3.0.tar.gz
      netbox-worker:
        image: netbox-custom:v4.7.8
        pull_policy: never
@@ -90,7 +90,7 @@ If you already build your own image, only add the `RUN` line to it and `netbox_e
 For NetBox in `/opt/netbox`:
 
 ```bash
-echo "netbox-eol @ https://github.com/jozefrebjak/netbox-eol/archive/refs/tags/v0.2.0.tar.gz" | sudo tee -a /opt/netbox/local_requirements.txt
+echo "netbox-eol @ https://github.com/jozefrebjak/netbox-eol/archive/refs/tags/v0.3.0.tar.gz" | sudo tee -a /opt/netbox/local_requirements.txt
 sudo /opt/netbox/venv/bin/pip install -r /opt/netbox/local_requirements.txt
 ```
 
@@ -213,13 +213,16 @@ By the name of the platform:
 | Proxmox VE | `Proxmox VE 9` |
 | VMware ESXi | `VMware ESXi 8.0.3` |
 | VMware Photon OS | `VMware Photon OS 3.0` |
+| Windows Server | `Windows Server 2022 Standard` |
 
 - A name that doesn't tell one release, such as `CentOS 4/5/6 (64-bit)`, stays **Unknown**.
+- Windows 10 and 11 stay **Unknown**. Their support depends on the version, such as 24H2, which isn't in the name.
+- Proxmox VE hosts often have no platform after a sync. Set it by hand, for example `Proxmox VE 9`.
 - A name ending in `(64-bit)` or `(32-bit)` is the type picked for the VM in the hypervisor. The system inside may be different, so it is marked **not verified**.
 
 Devices are matched by their platform too, so it's the support of the system in them. The support of the hardware isn't covered.
 
-The dates mean the free standard support, without paid extensions such as Ubuntu Pro. They are about the whole system: the plugin doesn't know which packages in it need an update.
+The dates mean the free standard support, without paid extensions such as Ubuntu Pro or Windows Server ESU. They are about the whole system: the plugin doesn't know which packages in it need an update.
 
 Another system is one line in [`matching.py`](netbox_eol/matching.py), see [CONTRIBUTING.md](CONTRIBUTING.md).
 

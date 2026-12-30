@@ -5,7 +5,7 @@ class EolConfig(PluginConfig):
     name = "netbox_eol"
     verbose_name = "OS support"
     description = "How long the operating systems of VMs and devices are supported"
-    version = "0.2.0"
+    version = "0.3.0"
     base_url = "eol"
     min_version = "4.7.0"
     max_version = "4.7.99"
