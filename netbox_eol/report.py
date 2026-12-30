@@ -6,7 +6,7 @@ from django.utils import timezone
 from netbox.plugins import get_plugin_config
 from virtualization.models import VirtualMachine
 
-from .jobs import DATE, SOURCE
+from .fields import DATE, SOURCE
 from .matching import is_estimate
 
 # status: (label, colour), worst first
@@ -48,6 +48,10 @@ def build(user, include_inactive=False):
     devices = Device.objects.restrict(user, "view").select_related("platform", "site")
     if not include_inactive:
         vms, devices = vms.filter(status="active"), devices.filter(status="active")
+    return rows_of(vms, devices)
+
+
+def rows_of(vms, devices):
     today, warn = timezone.localdate(), get_plugin_config("netbox_eol", "warn_days")
     rows = []
     for kind, objects in (("VM", vms), ("Device", devices)):

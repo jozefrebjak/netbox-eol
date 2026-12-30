@@ -4,12 +4,30 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "netbox-eol"
-version = "0.1.0"
+version = "0.2.0"
 description = "Show in NetBox how long the operating systems of VMs and devices are supported"
+readme = "README.md"
+license = "Apache-2.0"
+license-files = ["LICENSE"]
+authors = [{ name = "Jozef Rebjak" }]
+keywords = ["netbox", "netbox-plugin", "eol", "lifecycle"]
+classifiers = ["Framework :: Django", "Programming Language :: Python :: 3"]
 requires-python = ">=3.12"
+
+[project.urls]
+Repository = "https://github.com/jozefrebjak/netbox-eol"
+Changelog = "https://github.com/jozefrebjak/netbox-eol/blob/main/CHANGELOG.md"
 
 [tool.setuptools.packages.find]
 include = ["netbox_eol*"]
+exclude = ["netbox_eol.tests*"]
 
 [tool.setuptools.package-data]
 netbox_eol = ["templates/**/*.html"]
+
+[tool.ruff]
+line-length = 120
+target-version = "py312"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B"]
