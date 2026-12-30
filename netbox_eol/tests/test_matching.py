@@ -1,11 +1,6 @@
-import importlib.util
-import pathlib
 import unittest
 
-path = pathlib.Path(__file__).parents[1] / "netbox_eol" / "matching.py"
-spec = importlib.util.spec_from_file_location("matching", path)
-m = importlib.util.module_from_spec(spec)
-spec.loader.exec_module(m)
+from netbox_eol import matching as m
 
 
 class Matching(unittest.TestCase):
@@ -25,14 +20,18 @@ class Matching(unittest.TestCase):
             self.assertEqual(m.match(name), want, name)
 
     def test_no_single_release(self):
-        for name in ("CentOS 4/5/6 (64-bit)", "Oracle Linux 4/5/6 (32-bit)", "Microsoft Windows Server 2016 or later (64-bit)",
-                     "Other 3.x or later Linux (64-bit)", "FreeBSD (64-bit)", "Ubuntu Linux (64-bit)", "Linux", "VMware ESXi"):
+        for name in (
+            "CentOS 4/5/6 (64-bit)",
+            "Oracle Linux 4/5/6 (32-bit)",
+            "Microsoft Windows Server 2016 or later (64-bit)",
+            "Other 3.x or later Linux (64-bit)",
+            "FreeBSD (64-bit)",
+            "Ubuntu Linux (64-bit)",
+            "Linux",
+            "VMware ESXi",
+        ):
             self.assertIsNone(m.match(name), name)
 
     def test_estimate(self):
         self.assertTrue(m.is_estimate("Debian GNU/Linux 9 (64-bit)"))
         self.assertFalse(m.is_estimate("Debian GNU/Linux 13 (trixie)"))
-
-
-if __name__ == "__main__":
-    unittest.main()

@@ -1,28 +1,13 @@
 import datetime
 
 import requests
-from core.models import ObjectType
 from dcim.models import Platform
-from extras.models import CustomField
 from netbox.jobs import JobRunner, system_job
 from utilities.proxy import resolve_proxies
 
+from .events import announce
+from .fields import DATE, SOURCE, ensure_fields
 from .matching import PRODUCTS, match
-
-DATE, SOURCE = "support_until", "support_source"
-
-
-def ensure_fields():
-    platform = ObjectType.objects.get_for_model(Platform)
-    for name, kind, label, text in (
-        (DATE, "date", "Supported until", "Filled daily. To set it by hand, enter the date and clear the source."),
-        (SOURCE, "text", "Support source", "Where the date comes from. Empty: the date was entered by hand."),
-    ):
-        field, created = CustomField.objects.get_or_create(
-            name=name, defaults={"type": kind, "label": label, "description": text, "group_name": "Support"}
-        )
-        if created:
-            field.object_types.add(platform)
 
 
 @system_job(interval=24 * 60)
@@ -38,7 +23,9 @@ class UpdateSupportDates(JobRunner):
         for product in PRODUCTS:
             url = f"https://endoflife.date/api/{product}.json"
             try:
-                answer = requests.get(url, timeout=15, proxies=resolve_proxies(url=url), headers={"User-Agent": "netbox-eol"})
+                answer = requests.get(
+                    url, timeout=15, proxies=resolve_proxies(url=url), headers={"User-Agent": "netbox-eol"}
+                )
                 answer.raise_for_status()
                 releases[product] = {str(r["cycle"]): r["eol"] for r in answer.json()}
             except (requests.RequestException, ValueError, KeyError) as error:
@@ -68,4 +55,4 @@ class UpdateSupportDates(JobRunner):
                 data.update(new)
                 platform.save()
                 changed += 1
-        self.logger.info(f"{changed} platform(s) updated")
+        self.logger.info(f"{changed} platform(s) updated, {announce()} event(s) sent")
